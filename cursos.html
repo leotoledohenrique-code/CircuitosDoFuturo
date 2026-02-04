@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos | Circuitos do Futuro</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* --- ESTILOS ESPECÍFICOS DA PÁGINA DE CURSOS --- */
+        .wrapper-modulos {
+            max-width: 1300px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .header-cursos {
+            margin-bottom: 50px;
+        }
+
+            .header-cursos h2 {
+                font-size: 3.5rem;
+                text-transform: uppercase;
+                letter-spacing: 5px;
+                margin-bottom: 15px;
+                color: #fff;
+            }
+
+                .header-cursos h2 span {
+                    color: #00ff88;
+                }
+
+            .header-cursos p {
+                color: #888;
+                max-width: 800px;
+                margin: 0 auto 40px auto;
+                font-size: 1.1rem;
+            }
+
+        .menu-localizacao {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 60px;
+        }
+
+        .link-tag {
+            color: #00ff88;
+            text-decoration: none;
+            border: 1px solid #00ff88;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+            .link-tag:hover {
+                background: #00ff88;
+                color: #000;
+                box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+            }
+
+        .grid-painel {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            text-align: left;
+        }
+
+        .modulo-item {
+            background: #000;
+            border: 1px solid #1a1a1a;
+            position: relative;
+            padding: 35px;
+            transition: all 0.3s ease;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 25px), calc(100% - 25px) 100%, 0 100%);
+            scroll-margin-top: 120px;
+        }
+
+            .modulo-item::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 4px;
+                height: 100%;
+                background: #1a1a1a;
+                transition: 0.3s;
+            }
+
+            .modulo-item:hover {
+                border-color: #00ff88;
+                transform: translateY(-5px);
+                background: rgba(0, 255, 136, 0.01);
+            }
+
+                .modulo-item:hover::before {
+                    background: #00ff88;
+                    box-shadow: 0 0 15px #00ff88;
+                }
+
+        .led-nivel {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .led {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            background: #222;
+        }
+
+        .iniciante .led {
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
+        }
+
+        .intermediario .led {
+            background: #ffcc00;
+            box-shadow: 0 0 8px #ffcc00;
+        }
+
+        .avancado .led {
+            background: #ff3300;
+            box-shadow: 0 0 8px #ff3300;
+        }
+
+        .modulo-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .modulo-item p {
+            font-size: 0.95rem;
+            color: #aaa;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .id-tag {
+            font-family: monospace;
+            font-size: 0.7rem;
+            color: #222;
+            font-weight: bold;
+            display: block;
+            text-align: right;
+        }
+
+        /* --- BLOCO MESTRE DO RODAPÉ (IGUAL AO DE CONTATO) --- */
+        footer {
+            padding: 60px 20px !important;
+            background-color: #000000 !important;
+            border-top: 1px solid #1a1a1a !important;
+            text-align: center !important;
+            width: 100% !important;
+            margin-top: 80px;
+        }
+
+        .social-links-footer {
+            display: flex !important;
+            justify-content: center !important;
+            gap: 30px !important;
+            margin-bottom: 15px !important;
+        }
+
+            .social-links-footer a {
+                color: #00ff88 !important;
+                text-decoration: none !important;
+                font-weight: bold !important;
+                font-size: 1rem !important;
+                text-transform: uppercase !important;
+                transition: all 0.3s ease !important;
+                display: inline-block !important;
+                text-shadow: 0 0 8px rgba(0, 255, 136, 0.4) !important;
+            }
+
+                .social-links-footer a:hover {
+                    color: #ffffff !important;
+                    transform: translateY(-5px) !important;
+                    text-shadow: 0 0 15px #00ff88 !important;
+                }
+
+        .rodape-texto {
+            color: #444444 !important;
+            font-size: 0.8rem !important;
+            margin-top: 20px !important;
+            display: block !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-container">
+            <img src="img/logo.jpeg" class="logo-site" alt="Logo">
+            <div class="header-texto">
+                <h1>Circuitos do Futuro</h1>
+                <p>Construindo o Futuro, um Robô de Cada Vez.</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <a href="index.html">INÍCIO</a>
+        <a href="cursos.html">CURSOS</a>
+        <a href="sobre.html">SOBRE</a>
+        <a href="contato.html">CONTATO</a>
+    </nav>
+
+    <main class="wrapper-modulos">
+        <div class="header-cursos">
+            <h2>Nossos <span>Módulos</span></h2>
+            <p>Estes são os eixos tecnológicos que formam a nossa base de ensino. Focamos na introdução prática e no desenvolvimento da lógica através de projetos reais.</p>
+        </div>
+
+        <div class="menu-localizacao">
+            <a href="#robotica" class="link-tag">Robótica</a>
+            <a href="#eletronica" class="link-tag">Eletrônica</a>
+            <a href="#jogos" class="link-tag">Games</a>
+            <a href="#mobile" class="link-tag">Mobile</a>
+            <a href="#web" class="link-tag">Web</a>
+            <a href="#verde" class="link-tag">Tecnologia Verde</a>
+            <a href="#ia" class="link-tag">I.A.</a>
+            <a href="#seguranca" class="link-tag">Segurança</a>
+        </div>
+
+        <div class="grid-painel">
+            <div class="modulo-item iniciante" id="robotica">
+                <div class="led-nivel"><span class="led"></span> Nível: Iniciante</div>
+                <h3>Robótica</h3>
+                <p>Introdução à montagem e programação de robôs. Exploramos como unir peças e códigos para dar vida a máquinas capazes de realizar movimentos e seguir comandos, utilizando motores e sensores para interagir com o ambiente.</p>
+                <span class="id-tag">SYS_UNIT_01</span>
+            </div>
+
+            <div class="modulo-item iniciante" id="eletronica">
+                <div class="led-nivel"><span class="led"></span> Nível: Iniciante</div>
+                <h3>Eletrônica</h3>
+                <p>O estudo da eletricidade na prática. Aprendemos como funcionam os componentes básicos, como LEDs, resistores e botões, além de como montar circuitos simples que fazem a tecnologia funcionar de verdade.</p>
+                <span class="id-tag">SYS_UNIT_02</span>
+            </div>
+
+            <div class="modulo-item iniciante" id="jogos">
+                <div class="led-nivel"><span class="led"></span> Nível: Iniciante</div>
+                <h3>Criação de Jogos</h3>
+                <p>Desenvolvimento da lógica por trás dos games. Abordamos a criação de regras, o movimento de personagens e o design básico de fases, permitindo que o aluno entenda como construir seu próprio entretenimento digital.</p>
+                <span class="id-tag">SYS_UNIT_03</span>
+            </div>
+
+            <div class="modulo-item intermediario" id="mobile">
+                <div class="led-nivel"><span class="led"></span> Nível: Intermediário</div>
+                <h3>Programação Mobile</h3>
+                <p>Aprendizado focado na criação de aplicativos para smartphones. Exploramos como desenhar telas e programar funções simples, como botões que disparam sons ou ações, introduzindo o desenvolvimento de soluções móveis.</p>
+                <span class="id-tag">SYS_UNIT_04</span>
+            </div>
+
+            <div class="modulo-item intermediario" id="web">
+                <div class="led-nivel"><span class="led"></span> Nível: Intermediário</div>
+                <h3>Programação Web</h3>
+                <p>Introdução à construção de sites. Aprendemos como organizar informações, cores e imagens nos navegadores, entendendo a estrutura básica que forma a internet que usamos todos os dias.</p>
+                <span class="id-tag">SYS_UNIT_05</span>
+            </div>
+
+            <div class="modulo-item intermediario" id="verde">
+                <div class="led-nivel"><span class="led"></span> Nível: Intermediário</div>
+                <h3>Tecnologia Verde</h3>
+                <p>Foco na sustentabilidade aliada à inovação. Estudamos como usar componentes eletrônicos de forma consciente e como a automação pode ajudar a economizar recursos naturais e energia no nosso cotidiano.</p>
+                <span class="id-tag">SYS_UNIT_06</span>
+            </div>
+
+            <div class="modulo-item avancado" id="ia">
+                <div class="led-nivel"><span class="led"></span> Nível: Avançado</div>
+                <h3>Inteligência Artificial</h3>
+                <p>Conceitos iniciais sobre como as máquinas podem "aprender". Demonstramos de forma simples como programas conseguem reconhecer imagens e sons, introduzindo o fascinante mundo da IA através de atividades práticas e lógicas.</p>
+                <span class="id-tag">SYS_UNIT_07</span>
+            </div>
+
+            <div class="modulo-item avancado" id="seguranca">
+                <div class="led-nivel"><span class="led"></span> Nível: Avançado</div>
+                <h3>Cibersegurança</h3>
+                <p>Cuidados fundamentais no mundo digital. Ensinamos sobre a importância da proteção de dados, o uso de senhas seguras e como navegar pela internet de forma consciente, evitando riscos comuns.</p>
+                <span class="id-tag">SYS_UNIT_08</span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="social-links-footer">
+            <a href="https://instagram.com/circuitos_do_futuro2007" target="_blank">Instagram</a>
+            <a href="https://www.linkedin.com/in/circuitos-futuro-6137953a8/" target="_blank">LinkedIn</a>
+            <a href="https://www.youtube.com/channel/UCAzGyqHD8nZXs44be1nHXSw" target="_blank">YouTube</a>
+        </div>
+        <span class="rodape-texto">© 2026 – Circuitos do Futuro | Tecnologia e Inovação</span>
+    </footer>
+
+</body>
+</html>

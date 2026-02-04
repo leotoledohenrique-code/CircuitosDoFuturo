@@ -1,0 +1,285 @@
+﻿/* --- 1. RESET E BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    text-align: center;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* --- 2. CABEÇALHO PADRONIZADO (LOGO + LETRAS) --- */
+header {
+    background-color: #000000;
+    padding: 40px 20px; /* Dimensão padronizada */
+    border-bottom: 2px solid #00ff88;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.logo-site {
+    width: 80px; /* Dimensão da logo padronizada */
+    height: auto;
+}
+
+.header-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    color: #00ff88;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 2.8rem !important; /* Tamanho da letra padronizado */
+    line-height: 1.1;
+}
+
+header p {
+    color: #aaaaaa !important;
+    font-size: 1rem !important; /* Tamanho da letra padronizado */
+    margin-top: 5px;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+/* --- 3. NAVEGAÇÃO PRINCIPAL (STICKY) --- */
+nav {
+    background-color: #0a0a0a;
+    padding: 20px 0;
+    border-bottom: 1px solid #1a1a1a;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+    nav a {
+        color: #ffffff !important;
+        margin: 0 20px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.9rem !important;
+        transition: 0.3s;
+        text-transform: uppercase;
+    }
+
+        nav a:hover {
+            color: #00ff88 !important;
+            text-shadow: 0 0 10px #00ff88;
+        }
+
+/* --- 4. MENU DE ÂNCORAS (TAGS) --- */
+.menu-ancoras, .menu-localizacao {
+    padding: 30px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+    .menu-ancoras a, .link-tag {
+        color: #00ff88 !important;
+        text-decoration: none;
+        border: 1px solid #00ff88;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        transition: 0.3s;
+    }
+
+        .menu-ancoras a:hover, .link-tag:hover {
+            background-color: #00ff88;
+            color: #000000 !important;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+        }
+
+/* --- 5. GRID DE CURSOS E MÓDULOS --- */
+.grid-cursos-container, .grid-painel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.card-curso, .modulo-item {
+    background-color: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    border-radius: 15px;
+    padding: 30px;
+    transition: 0.4s;
+    position: relative;
+    scroll-margin-top: 120px;
+}
+
+    .card-curso:hover, .modulo-item:hover {
+        border-color: #00ff88;
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0, 255, 136, 0.1);
+    }
+
+    .card-curso h2, .modulo-item h3 {
+        color: #00ff88;
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    .card-curso p, .modulo-item p {
+        color: #aaaaaa;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+/* --- 6. PÁGINA DE CONTATO --- */
+.main-contato {
+    padding: 60px 20px;
+}
+
+.quadro-contato {
+    background-color: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    border-left: 6px solid #1a1a1a;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 800px;
+    padding: 40px;
+    margin: 0 auto;
+    text-align: left;
+    transition: all 0.4s ease;
+}
+
+    .quadro-contato:hover {
+        border-color: #00ff88;
+        border-left: 6px solid #00ff88;
+        background-color: #0f0f0f;
+    }
+
+    .quadro-contato h2 {
+        color: #00ff88;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+.linha-info {
+    border-top: 1px solid #1a1a1a;
+    padding-top: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-link {
+    background-color: #00ff88;
+    color: #000000;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+    .btn-link:hover {
+        box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+        transform: scale(1.05);
+    }
+
+/* --- 7. RODAPÉ PADRONIZADO --- */
+footer {
+    padding: 60px 20px;
+    background-color: #000000;
+    border-top: 1px solid #1a1a1a;
+    text-align: center;
+    width: 100%;
+    margin-top: 80px;
+}
+
+.social-links-footer {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+    .social-links-footer a {
+        color: #00ff88 !important;
+        text-decoration: none !important;
+        font-weight: bold !important;
+        font-size: 1rem !important;
+        text-transform: uppercase !important;
+        transition: all 0.3s ease !important;
+        text-shadow: 0 0 8px rgba(0, 255, 136, 0.4);
+    }
+
+        .social-links-footer a:hover {
+            color: #ffffff !important;
+            transform: translateY(-5px);
+            text-shadow: 0 0 15px #00ff88;
+        }
+
+.rodape-texto {
+    color: #444444;
+    font-size: 0.8rem;
+    margin-top: 20px;
+    display: block;
+}
+
+/* --- 8. RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 30px 20px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    header h1 {
+        font-size: 2rem !important;
+    }
+
+    .logo-site {
+        width: 70px;
+    }
+
+    .linha-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+}
